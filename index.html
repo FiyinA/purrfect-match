@@ -3,119 +3,149 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Purrfect Match — Where Cats Find Their People</title>
+<title>Purrfect Match — Discover</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
-  :root{--coral:#F2617A;--deep:#D94A63;--peach:#FFA26B;--cream:#FFF6EE;--ink:#3A2E39;--soft:#8A7B86;--line:#F0E2D8;--blue:#4C8DDB;--yellow:#F5C242;--green:#3FAE7A}
-  *{margin:0;padding:0;box-sizing:border-box}
-  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:linear-gradient(160deg,var(--cream) 0%,#FFE9DC 60%,rgba(255,162,107,.25) 100%);color:var(--ink);min-height:100vh;display:flex;flex-direction:column;align-items:center}
-  header{width:100%;max-width:430px;display:flex;align-items:center;justify-content:space-between;padding:18px 20px 8px}
-  .logo{display:flex;align-items:center;gap:9px}
-  .logo svg{width:34px;height:34px}
-  .logo h1{font-size:20px;font-weight:800;letter-spacing:-.3px}
-  .logo h1 span{color:var(--coral)}
-  .filter{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 6px rgba(58,46,57,.06)}
-  main{width:100%;max-width:430px;flex:1;display:flex;flex-direction:column;padding:6px 20px 96px}
-  .stack{position:relative;flex:1}
-  .card{position:absolute;inset:0;background:#fff;border-radius:26px;box-shadow:0 14px 34px rgba(58,46,57,.14);overflow:hidden;display:flex;flex-direction:column;animation:pop .25s ease}
-  @keyframes pop{from{transform:scale(.96);opacity:0}to{transform:scale(1);opacity:1}}
-  .portrait{height:340px;background:linear-gradient(160deg,var(--peach),#FFC9A3);display:flex;align-items:flex-end;justify-content:center;position:relative}
-  .portrait svg{height:92%}
-  .badge-loc{position:absolute;top:14px;left:14px;background:rgba(255,255,255,.92);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:700;display:flex;align-items:center;gap:5px;box-shadow:0 2px 8px rgba(58,46,57,.12)}
-  .verified{position:absolute;top:14px;right:14px;width:30px;height:30px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(58,46,57,.2)}
-  .dots{position:absolute;bottom:12px;left:0;right:0;display:flex;justify-content:center;gap:6px}
-  .dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.55)}
-  .dot.on{background:#fff}
-  .info{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px}
-  .title{display:flex;align-items:baseline;gap:8px}
-  .title h2{font-size:26px;font-weight:800}
-  .title .age{font-size:21px;font-weight:400;color:var(--soft)}
-  .breed{font-size:13.5px;color:var(--soft);font-weight:600}
-  .bio{font-size:14px;line-height:1.45;color:var(--ink)}
-  .tags{display:flex;gap:8px;flex-wrap:wrap}
-  .tag{background:var(--cream);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:700;color:var(--deep)}
-  .actions{display:flex;align-items:center;justify-content:center;gap:18px;padding:16px 0 10px}
-  .abtn{border:none;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .12s;box-shadow:0 6px 14px rgba(58,46,57,.18)}
-  .abtn:active{transform:scale(.9)}
-  .sm{width:52px;height:52px}.big{width:64px;height:64px}
-  .pass{background:var(--blue)}.super{background:var(--yellow)}.like{background:var(--green)}.rewind{background:var(--coral)}
-  nav{position:fixed;bottom:0;left:0;right:0;background:#FFFDFA;border-top:1px solid var(--line);display:flex;justify-content:center;gap:38px;padding:12px 0 16px}
-  .navitem{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11.5px;font-weight:600;color:var(--soft);cursor:pointer}
-  .navitem.on{color:var(--coral);font-weight:800}
-  .toast{position:fixed;top:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:13.5px;font-weight:700;box-shadow:0 8px 20px rgba(58,46,57,.3);z-index:10;opacity:0;transition:opacity .2s;pointer-events:none}
-  .toast.show{opacity:1}
-  .empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;color:var(--soft)}
-  .empty button{background:var(--coral);color:#fff;border:none;border-radius:999px;padding:10px 22px;font-size:14px;font-weight:700;cursor:pointer}
+  :root{
+    --coral:#F0556E; --peach:#FBE3D9; --cream:#FFF9F2; --ink:#2E2A33;
+    --blue:#3D8AE8; --blue-bg:#DDEBFA; --gold:#E8B93C; --gold-bg:#FBF0D4;
+    --green:#3CB56B; --green-bg:#D9F1E0; --rewind:#E8604C; --rewind-bg:#FBE0DA;
+    --gray:#9B97A3; --line:#F1EAE2;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{font-family:'Nunito',system-ui,sans-serif;background:var(--cream);color:var(--ink);
+       display:flex;justify-content:center}
+  .phone{width:100%;max-width:430px;min-height:100dvh;display:flex;flex-direction:column;
+         background:var(--cream);position:relative;box-shadow:0 0 60px rgba(0,0,0,.06)}
+
+  /* Header */
+  header{display:flex;align-items:flex-start;justify-content:space-between;padding:26px 22px 14px}
+  .logo{text-align:left;line-height:1}
+  .logo .word{font-family:'Pacifico',cursive;font-size:38px;color:var(--coral);
+              letter-spacing:.5px;display:flex;align-items:center;gap:4px}
+  .logo .word svg{width:26px;height:26px;margin-top:2px}
+  .logo .sub{font-size:11px;letter-spacing:7px;font-weight:800;color:var(--coral);
+             opacity:.85;margin:4px 0 0 4px}
+  .filter-btn{width:46px;height:46px;border-radius:50%;border:none;background:var(--peach);
+              display:flex;align-items:center;justify-content:center;cursor:pointer;
+              transition:transform .15s}
+  .filter-btn:active{transform:scale(.92)}
+
+  /* Card */
+  main{flex:1;display:flex;flex-direction:column;padding:6px 20px 0}
+  .card-wrap{position:relative;flex:1;display:flex;align-items:flex-start}
+  .card{width:100%;border-radius:26px;overflow:hidden;box-shadow:0 18px 40px rgba(120,70,50,.18);
+        background:#fff}
+  .card img{display:block;width:100%;height:auto}
+
+  /* Actions */
+  .actions{display:flex;justify-content:space-between;padding:26px 6px 8px}
+  .action{display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:none;cursor:pointer;font-family:'Nunito',sans-serif}
+  .action .bubble{width:72px;height:72px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:transform .15s}
+  .action:active .bubble{transform:scale(.9)}
+  .action .label{font-size:14px;font-weight:800}
+  .bubble.x{background:var(--blue-bg)}   .action .l-pass{color:var(--blue)}
+  .bubble.star{background:var(--gold-bg)} .action .l-super{color:var(--gold)}
+  .bubble.heart{background:var(--green-bg)} .action .l-like{color:var(--green)}
+  .bubble.rew{background:var(--rewind-bg)} .action .l-rew{color:var(--rewind)}
+  .action .label{color:inherit}
+
+  /* Bottom nav */
+  nav{display:flex;justify-content:space-around;align-items:center;padding:14px 8px 22px;
+      border-top:1px solid var(--line);background:var(--cream)}
+  .nav-item{display:flex;flex-direction:column;align-items:center;gap:5px;background:none;border:none;
+            cursor:pointer;font-family:'Nunito',sans-serif;color:var(--gray);font-size:12.5px;font-weight:700;padding:2px 10px}
+  .nav-item svg{width:26px;height:26px}
+  .nav-item.active{color:var(--coral)}
+
+  /* Toast */
+  #toast{position:fixed;top:22px;left:50%;transform:translateX(-50%) translateY(-80px);
+         background:var(--ink);color:#fff;padding:11px 20px;border-radius:999px;font-size:14px;
+         font-weight:800;box-shadow:0 10px 24px rgba(0,0,0,.25);transition:transform .3s;z-index:50;
+         max-width:90vw;text-align:center}
+  #toast.show{transform:translateX(-50%) translateY(0)}
 </style>
 </head>
 <body>
-<header>
-  <div class="logo">
-    <svg viewBox="0 0 48 48"><ellipse cx="24" cy="31" rx="10" ry="8" fill="#F2617A"/><ellipse cx="12" cy="21" rx="4" ry="5.5" fill="#F2617A" transform="rotate(-20 12 21)"/><ellipse cx="19" cy="13" rx="4" ry="5.5" fill="#F2617A" transform="rotate(-7 19 13)"/><ellipse cx="29" cy="13" rx="4" ry="5.5" fill="#F2617A" transform="rotate(7 29 13)"/><ellipse cx="36" cy="21" rx="4" ry="5.5" fill="#F2617A" transform="rotate(20 36 21)"/></svg>
-    <h1>Purrfect <span>Match</span></h1>
-  </div>
-  <button class="filter" aria-label="Filters" onclick="toast('Filters coming soon')">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8A7B86" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
-  </button>
-</header>
-<main>
-  <div class="stack" id="stack"></div>
-  <div class="actions">
-    <button class="abtn sm pass" title="Pass" onclick="act('pass')"><svg width="20" height="20" viewBox="0 0 24 24" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-    <button class="abtn sm super" title="Superpurr" onclick="act('super')"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17l-6.1 3.6 1.4-6.8L2.2 9.1l6.9-.8z"/></svg></button>
-    <button class="abtn big like" title="Like" onclick="act('like')"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12 20.5C6.4 16.2 3.8 13.3 3.8 10.2 3.8 7.9 5.6 6.1 7.9 6.1c1.7 0 3.2 1 4 2.5.8-1.5 2.3-2.5 4-2.5 2.3 0 4.1 1.8 4.1 4.1 0 3.1-2.6 6-8 10.3z"/></svg></button>
-    <button class="abtn sm rewind" title="Rewind" onclick="act('rewind')"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M12.5 5v14L3 12zM21.5 5v14L12 12z"/></svg></button>
-  </div>
-</main>
-<nav>
-  <span class="navitem on"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V21h-6v-6h-6v6H3z"/></svg>Discover</span>
-  <span class="navitem" onclick="toast('Likes tab — coming soon')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20.5C6.4 16.2 3.8 13.3 3.8 10.2 3.8 7.9 5.6 6.1 7.9 6.1c1.7 0 3.2 1 4 2.5.8-1.5 2.3-2.5 4-2.5 2.3 0 4.1 1.8 4.1 4.1 0 3.1-2.6 6-8 10.3z"/></svg>Likes</span>
-  <span class="navitem" onclick="toast('Matches tab — coming soon')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/></svg>Matches</span>
-  <span class="navitem" onclick="toast('Profile tab — coming soon')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg>Profile</span>
-</nav>
-<div class="toast" id="toast"></div>
+<div class="phone">
+  <header>
+    <div class="logo">
+      <div class="word">Purrfect<svg viewBox="0 0 24 24" fill="none" stroke="#F0556E" stroke-width="2.2"><path d="M12 20 C6 15.5 3.5 12.5 3.5 9.4 C3.5 7 5.4 5.2 7.7 5.2 C9.4 5.2 11 6.2 12 7.7 C13 6.2 14.6 5.2 16.3 5.2 C18.6 5.2 20.5 7 20.5 9.4 C20.5 12.5 18 15.5 12 20 Z"/></svg></div>
+      <div class="sub">MATCH</div>
+    </div>
+    <button class="filter-btn" aria-label="Filters" onclick="toast('Filters — coming soon 🐾')">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B08968" stroke-width="2" stroke-linecap="round">
+        <line x1="4" y1="7" x2="20" y2="7"/><circle cx="9" cy="7" r="2.4" fill="#FBE3D9"/>
+        <line x1="4" y1="12" x2="20" y2="12"/><circle cx="15" cy="12" r="2.4" fill="#FBE3D9"/>
+        <line x1="4" y1="17" x2="20" y2="17"/><circle cx="7" cy="17" r="2.4" fill="#FBE3D9"/>
+      </svg>
+    </button>
+  </header>
+
+  <main>
+    <div class="card-wrap">
+      <div class="card" id="card"><img src="assets/card-milo.jpg" alt="Milo, 3 — orange tabby in Des Moines"></div>
+    </div>
+
+    <div class="actions">
+      <button class="action" onclick="act('pass')">
+        <span class="bubble x"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#3D8AE8" stroke-width="3.4" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></span>
+        <span class="label l-pass">Pass</span>
+      </button>
+      <button class="action" onclick="act('super')">
+        <span class="bubble star"><svg width="32" height="32" viewBox="0 0 24 24" fill="#E8B93C"><path d="M12 2.5 L15 9 L22 9.8 L16.8 14.4 L18.4 21.5 L12 17.7 L5.6 21.5 L7.2 14.4 L2 9.8 L9 9 Z"/></svg></span>
+        <span class="label l-super">Superpurr</span>
+      </button>
+      <button class="action" onclick="act('like')">
+        <span class="bubble heart"><svg width="32" height="32" viewBox="0 0 24 24" fill="#3CB56B"><path d="M12 20.5 C6 16 3.5 13 3.5 9.8 C3.5 7.3 5.5 5.5 7.8 5.5 C9.5 5.5 11 6.5 12 8 C13 6.5 14.5 5.5 16.2 5.5 C18.5 5.5 20.5 7.3 20.5 9.8 C20.5 13 18 16 12 20.5 Z"/></svg></span>
+        <span class="label l-like">Like</span>
+      </button>
+      <button class="action" onclick="act('rewind')">
+        <span class="bubble rew"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#E8604C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9 A9 9 0 1 1 3.5 13.5"/><polyline points="4 3 4 9 10 9"/></svg></span>
+        <span class="label l-rew">Rewind</span>
+      </button>
+    </div>
+  </main>
+
+  <nav>
+    <button class="nav-item active">
+      <svg viewBox="0 0 24 24" fill="#F0556E"><ellipse cx="7" cy="8" rx="2" ry="2.6"/><ellipse cx="12" cy="6.5" rx="2" ry="2.6"/><ellipse cx="17" cy="8" rx="2" ry="2.6"/><path d="M12 11 C8.5 11 6 13.5 6 16 C6 18 7.5 19.5 9.5 19 C11 18.6 13 18.6 14.5 19 C16.5 19.5 18 18 18 16 C18 13.5 15.5 11 12 11 Z"/></svg>
+      Discover
+    </button>
+    <button class="nav-item" onclick="toast('Messages — coming soon')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12 a8 8 0 0 1 -8 8 H5 l2-3 a8 8 0 1 1 14 -5 Z"/></svg>
+      Messages
+    </button>
+    <button class="nav-item" onclick="toast('Matches — coming soon')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20 C6 15.5 3.5 12.5 3.5 9.4 C3.5 7 5.4 5.2 7.7 5.2 C9.4 5.2 11 6.2 12 7.7 C13 6.2 14.6 5.2 16.3 5.2 C18.6 5.2 20.5 7 20.5 9.4 C20.5 12.5 18 15.5 12 20 Z"/></svg>
+      Matches
+    </button>
+    <button class="nav-item" onclick="toast('Profile — coming soon')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9 L5 3.5 L8.5 6 M20 9 L19 3.5 L15.5 6 M4 9 a8 8 0 0 0 16 0"/><circle cx="9" cy="10.5" r=".6" fill="currentColor"/><circle cx="15" cy="10.5" r=".6" fill="currentColor"/><path d="M10.5 13.5 q1.5 1.5 3 0"/><path d="M2 12.5 h4 M18 12.5 h4"/></svg>
+      Profile
+    </button>
+  </nav>
+</div>
+<div id="toast" role="status"></div>
 <script>
-const CATS=[
- {name:"Milo",age:3,breed:"Orange Tabby",city:"Des Moines",dist:"5 mi",bio:"Professional ball-thrower. Will trade one treat for one chin scratch. Certified good boy.",tags:["Playful","Foodie","Cuddly"],fur:"#E8925A",dk:"#C9713B",bl:"#F7D9B8",eye:"#4E7A3A",stripes:1},
- {name:"Luna",age:4,breed:"British Shorthair",city:"Des Moines",dist:"4 mi",bio:"Moonlit napper seeking a gentle giant. Selective table-pusher, professional sunbeam chaser.",tags:["Calm","Chatty","Indoor"],fur:"#8E93A3",dk:"#6E7383",bl:"#C9CDD8",eye:"#C99A2E",stripes:0},
- {name:"Cleo",age:2,breed:"Siamese",city:"Urbandale",dist:"6 mi",bio:"Talks back. A lot. Needs someone who appreciates a strong opinion at 4 AM.",tags:["Chatty","Playful","Drama"],fur:"#E8DCC8",dk:"#7A5F4E",bl:"#F5EEE1",eye:"#5C9BD6",stripes:0}
-];
-function catSVG(c){
- return '<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">'
- +'<path d="M52 78 L40 28 L84 52 Z" fill="'+c.fur+'"/><path d="M56 70 L50 40 L76 55 Z" fill="'+c.bl+'"/>'
- +'<path d="M148 78 L160 28 L116 52 Z" fill="'+c.fur+'"/><path d="M144 70 L150 40 L124 55 Z" fill="'+c.bl+'"/>'
- +'<ellipse cx="100" cy="112" rx="62" ry="56" fill="'+c.fur+'"/>'
- +(c.stripes?'<path d="M78 66 q4 -14 8 0 M96 62 q4 -16 8 0 M114 66 q4 -14 8 0" stroke="'+c.dk+'" stroke-width="5" fill="none" stroke-linecap="round"/>':'')
- +'<ellipse cx="100" cy="138" rx="30" ry="22" fill="'+c.bl+'"/>'
- +'<ellipse cx="78" cy="102" rx="9" ry="11" fill="'+c.eye+'"/><ellipse cx="78" cy="104" rx="3.5" ry="7" fill="#2B2B2B"/>'
- +'<ellipse cx="122" cy="102" rx="9" ry="11" fill="'+c.eye+'"/><ellipse cx="122" cy="104" rx="3.5" ry="7" fill="#2B2B2B"/>'
- +'<path d="M100 118 l-6 7 h12 z" fill="#E88B9E"/>'
- +'<path d="M94 128 q6 6 12 0 M88 124 q-8 2 -14 -2 M112 124 q8 2 14 -2" stroke="'+c.dk+'" stroke-width="2.5" fill="none" stroke-linecap="round"/>'
- +'<path d="M60 116 h-24 M60 124 h-22 M140 116 h24 M140 124 h22" stroke="'+c.dk+'" stroke-width="2" stroke-linecap="round" opacity=".6"/>'
- +'</svg>';
-}
-let i=0,hist=[],liked=0;
-const stack=document.getElementById('stack'),toastEl=document.getElementById('toast');
-let tt;function toast(m){toastEl.textContent=m;toastEl.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('show'),1600)}
-function render(){
- if(i>=CATS.length){stack.innerHTML='<div class="empty"><svg width="52" height="52" viewBox="0 0 48 48"><ellipse cx="24" cy="31" rx="10" ry="8" fill="#F2617A" opacity=".4"/><ellipse cx="12" cy="21" rx="4" ry="5.5" fill="#F2617A" opacity=".4"/><ellipse cx="19" cy="13" rx="4" ry="5.5" fill="#F2617A" opacity=".4"/><ellipse cx="29" cy="13" rx="4" ry="5.5" fill="#F2617A" opacity=".4"/><ellipse cx="36" cy="21" rx="4" ry="5.5" fill="#F2617A" opacity=".4"/></svg><p><b>That\'s everyone for now!</b></p><p style="font-size:13px">New cats join every week. Check back soon.</p><button onclick="i=0;hist=[];render()">See the deck again</button></div>';return}
- const c=CATS[i];
- stack.innerHTML='<div class="card"><div class="portrait">'+catSVG(c)
- +'<div class="badge-loc"><svg width="12" height="12" viewBox="0 0 24 24" fill="#F2617A"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>'+c.city+', '+c.dist+'</div>'
- +'<div class="verified" title="Verified"><svg width="15" height="15" viewBox="0 0 24 24" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"><path d="M5 13l4 4L19 7"/></svg></div>'
- +'<div class="dots"><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div></div>'
- +'<div class="info"><div class="title"><h2>'+c.name+'</h2><span class="age">'+c.age+'</span></div>'
- +'<div class="breed">'+c.breed+'</div><p class="bio">'+c.bio+'</p>'
- +'<div class="tags">'+c.tags.map(t=>'<span class="tag">'+t+'</span>').join('')+'</div></div></div>';
-}
+const el=document.getElementById('toast');let tt;
+function toast(m){el.textContent=m;el.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('show'),1800)}
+const card=document.getElementById('card');
+let liked=false;
 function act(kind){
- if(i>=CATS.length)return;
- const c=CATS[i];
- if(kind==='pass'){hist.push(i);i++;toast('Passed on '+c.name);render()}
- else if(kind==='rewind'){if(!hist.length){toast('Nothing to rewind');return}i=hist.pop();toast('Rewound one cat');render()}
- else if(kind==='like'){liked++;toast('Pawed '+c.name+'!');hist.push(i);i++;render()}
- else if(kind==='super'){toast('Superpurr sent to '+c.name+'!');hist.push(i);i++;render()}
+  if(kind==='pass'){toast('Passed on Milo 👋')}
+  else if(kind==='super'){toast('Superpurr sent to Milo! ⭐')}
+  else if(kind==='like'){
+    if(!liked){liked=true;
+      card.style.transition='transform .35s';card.style.transform='scale(1.03) rotate(2deg)';
+      setTimeout(()=>{card.style.transform=''},400);
+      toast("It's a Match with Milo! 🎉");
+    } else toast("You already pawed for Milo 🐾");
+  }
+  else if(kind==='rewind'){toast('Nothing to rewind')}
 }
-render();
 </script>
 </body>
 </html>
